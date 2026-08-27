@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragonfly — Driver Starter Pack</title>
+<meta name="description" content="Hours, dispatch contacts, pay rates, payday schedule and app tutorials for Dragonfly drivers.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Cpath d='M22 16h11c9.4 0 16 6.6 16 16s-6.6 16-16 16H22V16zm9 8v16h2c5 0 8.5-3.3 8.5-8s-3.5-8-8.5-8h-2z' fill='%23F2BE43'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Cpath d='M22 16h11c9.4 0 16 6.6 16 16s-6.6 16-16 16H22V16zm9 8v16h2c5 0 8.5-3.3 8.5-8s-3.5-8-8.5-8h-2z' fill='%23F2BE43'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="Driver Pack">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dragonfly">
+<meta property="og:title" content="Dragonfly — Driver Starter Pack">
+<meta property="og:description" content="Hours, dispatch contacts, pay rates, payday schedule and app tutorials — all on one page.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --ink:#0B0B0B; --panel:#181818; --accent:#F2BE43; --accent-dk:#8A6212;
+    --grey:#F7F3E8; --line:#E0D8C6; --mid:#6B6558;
+    --warn-bg:#FBF1D6; --warn-bar:#8A6212; --warn-ink:#5E4610;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(242,190,67,.35)}
+  body{margin:0;background:#fff;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.4}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 90px}
+
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  header{background:var(--ink);color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--accent)}
+  header .inner{max-width:760px;margin:0 auto}
+  h1{margin:0;font-size:30px;letter-spacing:-.5px;font-weight:800}
+  .kicker{margin:6px 0 0;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.2px}
+
+  .bar{display:flex;align-items:stretch;background:var(--ink);border-radius:4px;
+    overflow:hidden;margin:26px 0 12px}
+  .bar .n{background:var(--accent);color:var(--ink);font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;width:34px;flex:none}
+  .bar .t{color:#fff;font-weight:800;font-size:14px;letter-spacing:.4px;padding:9px 14px}
+
+  .hours{background:var(--grey);border-left:5px solid var(--accent);border-radius:5px;padding:14px 16px;display:flex;
+    justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .hours b{font-size:24px;font-weight:800;letter-spacing:-.3px}
+  .hours span{color:var(--mid);font-size:13px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.contact{grid-template-columns:1fr}}
+  .card{display:block;background:var(--panel);border-radius:5px;padding:13px 16px 15px;
+    text-decoration:none;transition:background .15s}
+  .card:active,.card:hover{background:#242424}
+  .card .lbl{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.9px}
+  .card .val{color:#fff;font-size:19px;font-weight:800;margin-top:5px;word-break:break-word}
+  @media(max-width:560px){.card .val{font-size:17px}}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{background:var(--ink);color:var(--accent);font-size:11px;letter-spacing:.6px;
+    text-align:left;padding:8px 10px;font-weight:800}
+  tbody td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(odd) td{background:var(--grey)}
+  tbody td:first-child{font-weight:700;white-space:nowrap}
+  tbody td+td{border-left:1px solid var(--line)}
+  .foot-note{color:var(--mid);font-size:12.5px;font-style:italic;margin:8px 0 0}
+  @media(max-width:560px){
+    table,thead,tbody,tr,td,th{display:block}
+    thead{display:none}
+    tbody tr{border:1px solid var(--line);border-radius:5px;margin-bottom:10px;overflow:hidden}
+    tbody td,tbody tr:nth-child(odd) td{background:#fff;border:0;border-bottom:1px solid var(--line)}
+    tbody td+td{border-left:0}
+    tbody td+td::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;
+      letter-spacing:.7px;color:var(--mid);margin-bottom:3px}
+    tbody tr td:first-child,tbody tr:nth-child(odd) td:first-child{
+      background:var(--ink);color:#fff;font-size:15px}
+  }
+
+  .flow{background:var(--grey);border-left:5px solid var(--accent);border-radius:5px;padding:13px 16px;display:flex;
+    align-items:center;gap:12px;flex-wrap:wrap}
+  .flow b{font-weight:800;font-size:15px}
+  .flow .arrow{color:var(--accent-dk);font-weight:800;font-size:18px}
+  .flow .tag{margin-left:auto;color:var(--mid);font-size:13px}
+  ul{list-style:none;padding:0;margin:12px 0 0}
+  ul li{position:relative;padding-left:18px;margin-bottom:7px;font-size:14.5px}
+  ul li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;
+    border-radius:50%;background:var(--accent-dk)}
+
+  .fee{background:var(--warn-bg);border-left:5px solid var(--warn-bar);
+    border-radius:5px;padding:12px 16px;margin-top:14px}
+  .fee b{font-size:14.5px}
+  .fee p{margin:6px 0 0;color:var(--warn-ink);font-size:12.5px;line-height:1.45}
+
+  .app{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--grey);
+    border-left:5px solid var(--ink);border-radius:5px;padding:14px 16px;margin-bottom:10px;
+    text-decoration:none;color:inherit;transition:background .15s}
+  .app:active,.app:hover{background:#F0EADA}
+  .app .nm{font-weight:800;font-size:16px}
+  .app .ds{color:var(--mid);font-size:13px;margin-top:2px}
+  .app .go{margin-left:auto;background:var(--accent);color:var(--ink);font-weight:800;
+    font-size:13.5px;white-space:nowrap;padding:9px 16px;border-radius:999px}
+  .app:active .go,.app:hover .go{background:#E0AC2E}
+  @media(max-width:560px){.app .go{margin-left:0;width:100%;text-align:center}}
+
+  footer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;
+    border-top:3px solid var(--accent);
+    padding:11px 16px;font-size:12.5px;font-weight:700}
+  footer .inner{max-width:760px;margin:0 auto;display:flex;gap:14px;
+    justify-content:space-between;flex-wrap:wrap}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--accent)}
+  footer .hint{color:var(--accent);font-size:11px;letter-spacing:.7px}
+  @media print{footer{position:static}body{padding-bottom:0}.wrap{padding-bottom:20px}.app,.card{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <h1>Driver Starter Pack</h1>
+  <p class="kicker">DRAGONFLY &nbsp;•&nbsp; EVERYTHING YOU NEED, ON ONE PAGE</p>
+</div></header>
+
+<div class="wrap">
+
+  <div class="bar"><div class="n">1</div><div class="t">WORKING HOURS</div></div>
+  <div class="hours"><b>6:00 AM – 6:00 PM EDT</b><span>Daily dispatch window</span></div>
+
+  <div class="bar"><div class="n">2</div><div class="t">WHO TO CONTACT</div></div>
+  <div class="contact">
+    <a class="card" href="tel:+13122700161">
+      <div class="lbl">DISPATCH LINE — TAP TO CALL</div>
+      <div class="val">+1 312 270 0161</div>
+    </a>
+    <a class="card" href="mailto:support@trydragonfly.com">
+      <div class="lbl">SUPPORT EMAIL — TAP TO EMAIL</div>
+      <div class="val">support@trydragonfly.com</div>
+    </a>
+  </div>
+
+  <div class="bar"><div class="n">3</div><div class="t">WHAT YOU EARN PER ORDER</div></div>
+  <table>
+    <thead><tr><th>APP</th><th>INSIDE NYC</th><th>OUTSIDE NYC</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Cartwheel (CW)</td>
+        <td data-l="INSIDE NYC">$20 flat fee + tip</td>
+        <td data-l="OUTSIDE NYC">$20 flat fee + tip</td>
+      </tr>
+      <tr>
+        <td>Onfleet (OF)</td>
+        <td data-l="INSIDE NYC">$20 flat fee + tip</td>
+        <td data-l="OUTSIDE NYC">Tip only — but if the tip is under $20, we top it up to $20</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="foot-note">Tips are whatever the restaurant adds to the order. You keep 100% of it.</p>
+
+  <div class="bar"><div class="n">4</div><div class="t">HOW &amp; WHEN YOU GET PAID</div></div>
+  <div class="flow">
+    <b>Work MON – SUN</b><span class="arrow">→</span>
+    <b>Paid the WEDNESDAY after that Sunday</b>
+    <span class="tag">Wednesdays only</span>
+  </div>
+  <ul>
+    <li>We email you your pay portal login — check your inbox (and spam).</li>
+    <li>Open the link, sign in, and cash out to the bank account of your choice.</li>
+  </ul>
+  <div class="fee">
+    <b>Cash-out fee: $2.99 if your weekly pay is under $40 &nbsp;|&nbsp; $4.99 if it is $40 or more</b>
+    <p>This is a safety and compliance fee. It supports ongoing driver license verification
+       and safety monitoring through government systems.</p>
+  </div>
+
+  <div class="bar"><div class="n">5</div><div class="t">THE APPS WE USE + VIDEO TUTORIALS</div></div>
+  <a class="app" href="https://youtu.be/zeqNJ3GC3g0" target="_blank" rel="noopener">
+    <div><div class="nm">ONFLEET (OF)</div><div class="ds">How to use the Onfleet driver app</div></div>
+    <div class="go">▶ WATCH: youtu.be/zeqNJ3GC3g0</div>
+  </a>
+  <a class="app" href="https://youtu.be/xz4Xepm59iE" target="_blank" rel="noopener">
+    <div><div class="nm">CARTWHEEL (CW)</div><div class="ds">How to log in to the Cartwheel app</div></div>
+    <div class="go">▶ WATCH: youtu.be/xz4Xepm59iE</div>
+  </a>
+
+</div>
+
+<footer><div class="inner">
+  <div>Questions? <a href="tel:+13122700161">+1 312 270 0161</a>
+    &nbsp;•&nbsp; <a href="mailto:support@trydragonfly.com">support@trydragonfly.com</a></div>
+  <div class="hint">TAP ANY BOX ON THIS PAGE</div>
+</div></footer>
+
+</body>
+</html>
